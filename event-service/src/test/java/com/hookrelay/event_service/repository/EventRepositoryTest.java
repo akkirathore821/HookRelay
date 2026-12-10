@@ -16,8 +16,11 @@ import static org.junit.jupiter.api.Assertions.*;
         replace = AutoConfigureTestDatabase.Replace.NONE
 )
 @TestPropertySource(properties = {
-        "spring.flyway.enabled=false",
-        "spring.jpa.hibernate.ddl-auto=create-drop"
+        "spring.datasource.url=jdbc:postgresql://localhost:5432/hookrelay_test",
+        "spring.datasource.username=hookrelay_user",
+        "spring.datasource.password=change_this_password",
+        "spring.flyway.enabled=true",
+        "spring.jpa.hibernate.ddl-auto=validate"
 })
 class EventRepositoryTest {
 
