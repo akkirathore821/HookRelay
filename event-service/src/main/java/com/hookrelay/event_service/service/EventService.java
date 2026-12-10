@@ -29,6 +29,8 @@ public class EventService {
         event.setTenantId(request.tenantId());
         event.setEventType(request.eventType());
 
+        System.out.println(request.toString());
+
         try {
             event.setPayload(objectMapper.readTree(request.payload().toString()));
         } catch (JacksonException e) {
