@@ -1,0 +1,30 @@
+server:
+    port: 8083
+
+spring:
+    application:
+        name: event-service
+
+    datasource:
+        url: jdbc:postgresql://localhost:5432/hookrelay
+        username: akshayrathore
+        password: root
+        driver-class-name: org.postgresql.Driver
+
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: true
+        properties:
+            hibernate:
+                format_sql: true
+
+    flyway:
+        enabled: true
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+
