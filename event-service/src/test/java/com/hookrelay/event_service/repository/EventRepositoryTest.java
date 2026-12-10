@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.*;
 )
 @TestPropertySource(properties = {
         "spring.datasource.url=jdbc:postgresql://localhost:5432/hookrelay_test",
-        "spring.datasource.username=hookrelay_user",
-        "spring.datasource.password=change_this_password",
+        "spring.datasource.username=akshayrathore",
+        "spring.datasource.password=root",
         "spring.flyway.enabled=true",
         "spring.jpa.hibernate.ddl-auto=validate"
 })
