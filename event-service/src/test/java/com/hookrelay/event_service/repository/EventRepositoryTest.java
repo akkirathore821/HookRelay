@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.test.context.TestPropertySource;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
 
@@ -26,6 +27,8 @@ class EventRepositoryTest {
 
     @Autowired
     private EventRepository eventRepository;
+    @Autowired
+    private ObjectMapper objectMapper;
 
     @Test
     void shouldSaveAndRetrieveEvent() {
@@ -34,9 +37,12 @@ class EventRepositoryTest {
 
         event.setTenantId(UUID.randomUUID());
         event.setEventType("order.created");
-        event.setPayload("""
-            {"orderId": 101, "amount": 2500}
-            """);
+        event.setPayload(objectMapper.readTree("""
+    {
+        "userId": 101,
+        "action": "CREATED"
+    }
+    """));
 
         Event savedEvent = eventRepository.save(event);
 
