@@ -6,6 +6,7 @@ import com.hookrelay.event_service.entity.Event;
 import com.hookrelay.event_service.repository.EventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 
@@ -28,7 +29,11 @@ public class EventService {
         event.setTenantId(request.tenantId());
         event.setEventType(request.eventType());
 
-        event.setPayload(objectMapper.readTree(request.payload().toString()));
+        try {
+            event.setPayload(objectMapper.readTree(request.payload().toString()));
+        } catch (JacksonException e) {
+            throw new RuntimeException("Failed to parse event payload", e);
+        }
 
         Event savedEvent = eventRepository.save(event);
 
