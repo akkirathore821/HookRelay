@@ -31,11 +31,7 @@ public class EventService {
 
         System.out.println(request.toString());
 
-        try {
-            event.setPayload(objectMapper.readTree(request.payload().toString()));
-        } catch (JacksonException e) {
-            throw new RuntimeException("Failed to parse event payload", e);
-        }
+        event.setPayload(objectMapper.valueToTree(request.payload()));
 
         Event savedEvent = eventRepository.save(event);
 
