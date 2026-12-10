@@ -27,13 +27,12 @@ class EventRepositoryTest {
 
     @Autowired
     private EventRepository eventRepository;
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @Test
     void shouldSaveAndRetrieveEvent() {
 
         Event event = new Event();
+        ObjectMapper objectMapper = new ObjectMapper();
 
         event.setTenantId(UUID.randomUUID());
         event.setEventType("order.created");
