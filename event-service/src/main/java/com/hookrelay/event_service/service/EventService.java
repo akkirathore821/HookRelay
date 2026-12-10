@@ -1,7 +1,5 @@
 package com.hookrelay.event_service.service;
 
-
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.hookrelay.event_service.dto.EventRequest;
 import com.hookrelay.event_service.dto.EventResponse;
 import com.hookrelay.event_service.entity.Event;
@@ -30,15 +28,7 @@ public class EventService {
         event.setTenantId(request.tenantId());
         event.setEventType(request.eventType());
 
-        try {
-            event.setPayload(
-                    objectMapper.writeValueAsString(request.payload())
-            );
-        } catch (JsonProcessingException exception) {
-            throw new IllegalArgumentException(
-                    "Invalid event payload", exception
-            );
-        }
+        event.setPayload(objectMapper.writeValueAsString(request.payload()));
 
         Event savedEvent = eventRepository.save(event);
 
