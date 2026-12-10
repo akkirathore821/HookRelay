@@ -28,7 +28,7 @@ public class EventService {
         event.setTenantId(request.tenantId());
         event.setEventType(request.eventType());
 
-        event.setPayload(objectMapper.writeValueAsString(request.payload()));
+        event.setPayload(objectMapper.readTree(request.payload().toString()));
 
         Event savedEvent = eventRepository.save(event);
 
