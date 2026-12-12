@@ -4,8 +4,13 @@ package com.hookrelay.event_service.controller;
 import com.hookrelay.event_service.dto.EventDetailsResponse;
 import com.hookrelay.event_service.dto.EventRequest;
 import com.hookrelay.event_service.dto.EventResponse;
+import com.hookrelay.event_service.dto.EventSummaryResponse;
 import com.hookrelay.event_service.service.EventService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,10 +39,20 @@ public class EventController {
     @GetMapping("/{eventId}")
     public ResponseEntity<EventDetailsResponse> getEvent(@PathVariable UUID eventId, @RequestParam UUID tenantId) {
 
-        System.out.println(eventId);
-        System.out.println(tenantId);
-
         EventDetailsResponse response = eventService.getEvent(eventId, tenantId);
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping
+    public ResponseEntity<Page<EventSummaryResponse>> getEvents(
+            @RequestParam UUID tenantId,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String eventType,
+            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+
+        Page<EventSummaryResponse> response = eventService.getEvents(tenantId, status, eventType, pageable);
+
         return ResponseEntity.ok(response);
     }
 

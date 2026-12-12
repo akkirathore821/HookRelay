@@ -3,9 +3,12 @@ package com.hookrelay.event_service.service;
 import com.hookrelay.event_service.dto.EventDetailsResponse;
 import com.hookrelay.event_service.dto.EventRequest;
 import com.hookrelay.event_service.dto.EventResponse;
+import com.hookrelay.event_service.dto.EventSummaryResponse;
 import com.hookrelay.event_service.entity.Event;
 import com.hookrelay.event_service.exception.ResourceNotFoundException;
 import com.hookrelay.event_service.repository.EventRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
@@ -70,7 +73,6 @@ public class EventService {
     }
 
 
-
     @Transactional(readOnly = true)
     public EventDetailsResponse getEvent(UUID eventId, UUID tenantId) {
 
@@ -84,5 +86,18 @@ public class EventService {
                     event.getStatus(),
                     event.getCreatedAt()
             );
+    }
+
+
+    @Transactional(readOnly = true)
+    public Page<EventSummaryResponse> getEvents(UUID tenantId, String status, String eventType, Pageable pageable) {
+
+        return eventRepository.searchEvents(tenantId, status, eventType, pageable)
+                .map(event -> new EventSummaryResponse(
+                event.getId(),
+                event.getEventType(),
+                event.getStatus(),
+                event.getCreatedAt()
+        ));
     }
 }
