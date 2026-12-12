@@ -1,4 +1,4 @@
-package com.hookrelay.loadbalancer;
+package com.hookrelay.lbconfig;
 
 import org.springframework.cloud.client.DefaultServiceInstance;
 import org.springframework.cloud.loadbalancer.core.ServiceInstanceListSupplier;
@@ -6,44 +6,42 @@ import org.springframework.cloud.loadbalancer.support.ServiceInstanceListSupplie
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.List;
-
-
 @Configuration
-public class LoadBalancerConfig {
+public class EventServiceLoadBalancerConfig {
+
 
     @Bean
-    ServiceInstanceListSupplier serviceInstanceListSupplier() {
-
+    public ServiceInstanceListSupplier serviceInstanceListSupplier() {
         return ServiceInstanceListSuppliers.from(
                 "event-service",
-
                 new DefaultServiceInstance(
-                        "instance2",
+                        "event-service-1",
                         "event-service",
                         "localhost",
                         8081,
                         false
-                ),new DefaultServiceInstance(
-                        "instance2",
+                ),
+                new DefaultServiceInstance(
+                        "event-service-2",
                         "event-service",
                         "localhost",
                         8082,
                         false
-                ),new DefaultServiceInstance(
-                        "instance2",
+                ), new DefaultServiceInstance(
+                        "event-service-3",
                         "event-service",
                         "localhost",
                         8083,
                         false
-                ),new DefaultServiceInstance(
-                        "instance2",
+                ), new DefaultServiceInstance(
+                        "event-service-4",
                         "event-service",
                         "localhost",
                         8084,
                         false
-                ),new DefaultServiceInstance(
-                        "instance2",
+                ),
+                new DefaultServiceInstance(
+                        "event-service-5",
                         "event-service",
                         "localhost",
                         8085,
