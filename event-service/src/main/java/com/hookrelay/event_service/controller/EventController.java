@@ -1,4 +1,3 @@
-
 package com.hookrelay.event_service.controller;
 
 import com.hookrelay.event_service.dto.EventDetailsResponse;
