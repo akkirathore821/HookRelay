@@ -1,15 +1,17 @@
 package com.hookrelay.event_service.service;
 
+import com.hookrelay.event_service.dto.EventDetailsResponse;
 import com.hookrelay.event_service.dto.EventRequest;
 import com.hookrelay.event_service.dto.EventResponse;
 import com.hookrelay.event_service.entity.Event;
+import com.hookrelay.event_service.exception.ResourceNotFoundException;
 import com.hookrelay.event_service.repository.EventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Optional;
+import java.util.UUID;
 
 
 @Service
@@ -26,8 +28,6 @@ public class EventService {
     @Transactional
     public EventResponse createEvent(EventRequest request, String idempotencyKey) {
 
-        System.out.println(idempotencyKey + "===2===");
-
         if (idempotencyKey == null || idempotencyKey.isBlank()) {
             throw new IllegalArgumentException("Idempotency-Key header is required");
         }
@@ -43,8 +43,6 @@ public class EventService {
         if (existingEvent.isPresent()) {
             Event event = existingEvent.get();
 
-            System.out.println(idempotencyKey + "===1===" + event.toString());
-
             return new EventResponse(
                     event.getId(),
                     event.getEventType(),
@@ -59,8 +57,6 @@ public class EventService {
         event.setEventType(request.eventType());
         event.setIdempotencyKey(idempotencyKey);
 
-        System.out.println(request.toString());
-
         event.setPayload(objectMapper.valueToTree(request.payload()));
 
         Event savedEvent = eventRepository.save(event);
@@ -71,5 +67,22 @@ public class EventService {
                 savedEvent.getStatus(),
                 savedEvent.getCreatedAt()
         );
+    }
+
+
+
+    @Transactional(readOnly = true)
+    public EventDetailsResponse getEvent(UUID eventId, UUID tenantId) {
+
+        Event event = eventRepository.findByIdAndTenantId(eventId, tenantId)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found"));
+
+        return new EventDetailsResponse(
+                    event.getId(),
+                    event.getEventType(),
+                    objectMapper.valueToTree(event.getPayload()),
+                    event.getStatus(),
+                    event.getCreatedAt()
+            );
     }
 }
