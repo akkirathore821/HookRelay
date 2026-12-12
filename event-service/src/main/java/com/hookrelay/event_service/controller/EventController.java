@@ -42,6 +42,11 @@ public class EventController {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/test/load")
+    public ResponseEntity<String> getTeatLoad() {
+        return ResponseEntity.ok("Load balancer");
+    }
+
 
     @GetMapping
     public ResponseEntity<Page<EventSummaryResponse>> getEvents(
