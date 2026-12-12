@@ -27,27 +27,26 @@ public class EventServiceLoadBalancerConfig {
                         "localhost",
                         8082,
                         false
+                ), new DefaultServiceInstance(
+                        "event-service-3",
+                        "event-service",
+                        "localhost",
+                        8083,
+                        false
+                ), new DefaultServiceInstance(
+                        "event-service-4",
+                        "event-service",
+                        "localhost",
+                        8084,
+                        false
+                ),
+                new DefaultServiceInstance(
+                        "event-service-5",
+                        "event-service",
+                        "localhost",
+                        8085,
+                        false
                 )
-//                , new DefaultServiceInstance(
-//                        "event-service-3",
-//                        "event-service",
-//                        "localhost",
-//                        8083,
-//                        false
-//                ), new DefaultServiceInstance(
-//                        "event-service-4",
-//                        "event-service",
-//                        "localhost",
-//                        8084,
-//                        false
-//                ),
-//                new DefaultServiceInstance(
-//                        "event-service-5",
-//                        "event-service",
-//                        "localhost",
-//                        8085,
-//                        false
-//                )
         );
     }
 }
