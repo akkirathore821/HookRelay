@@ -15,7 +15,7 @@ public class DemoClientService {
     public String getResponse() {
 
         return restClient.get()
-                .uri("http://demo-service/api/hello")
+                .uri("http://event-service/api/hello")
                 .retrieve()
                 .body(String.class);
     }
