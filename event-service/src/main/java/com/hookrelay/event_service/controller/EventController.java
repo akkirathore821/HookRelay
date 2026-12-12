@@ -34,6 +34,9 @@ public class EventController {
     @GetMapping("/{eventId}")
     public ResponseEntity<EventDetailsResponse> getEvent(@PathVariable UUID eventId, @RequestParam UUID tenantId) {
 
+        System.out.println(eventId);
+        System.out.println(tenantId);
+
         EventDetailsResponse response = eventService.getEvent(eventId, tenantId);
         return ResponseEntity.ok(response);
     }
