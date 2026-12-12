@@ -22,7 +22,30 @@ public class EventService {
     }
 
     @Transactional
-    public EventResponse createEvent(EventRequest request) {
+    public EventResponse createEvent(EventRequest request, String idempotencyKey) {
+
+        if (idempotencyKey == null || idempotencyKey.isBlank()) {
+            throw new IllegalArgumentException("Idempotency-Key header is required");
+        }
+
+        if (idempotencyKey.length() > 255) {
+            throw new IllegalArgumentException("Idempotency-Key cannot exceed 255 characters");
+        }
+
+        // Check whether this request was already processed
+        var existingEvent = eventRepository
+                .findByTenantIdAndIdempotencyKey(request.tenantId(), idempotencyKey);
+
+        if (existingEvent.isPresent()) {
+            Event event = existingEvent.get();
+
+            return new EventResponse(
+                    event.getId(),
+                    event.getEventType(),
+                    event.getStatus(),
+                    event.getCreatedAt()
+            );
+        }
 
         Event event = new Event();
 

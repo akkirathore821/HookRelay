@@ -25,6 +25,9 @@ public class Event {
     @Column(nullable = false, columnDefinition = "jsonb")
     private JsonNode payload;
 
+    @Column(name = "idempotency_key", length = 255)
+    private String idempotencyKey;
+
     @Column(nullable = false, length = 30)
     private String status;
 
@@ -79,6 +82,14 @@ public class Event {
 
     public void setPayload(JsonNode payload) {
         this.payload = payload;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
     }
 
     public String getStatus() {

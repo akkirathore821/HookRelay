@@ -19,11 +19,19 @@ public class EventController {
         this.eventService = eventService;
     }
 
+
     @PostMapping
-    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request) {
+    public ResponseEntity<EventResponse> createEvent(
+            @Valid @RequestBody EventRequest request,
+            @RequestHeader("Idempotency-Key") String idempotencyKey
+    ) {
 
-        EventResponse response = eventService.createEvent(request);
+        EventResponse response =
+                eventService.createEvent(request, idempotencyKey);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
+
 }
