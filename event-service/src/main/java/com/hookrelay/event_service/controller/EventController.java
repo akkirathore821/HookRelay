@@ -21,10 +21,9 @@ public class EventController {
 
 
     @PostMapping
-    public ResponseEntity<EventResponse> createEvent(
-            @Valid @RequestBody EventRequest request,
-            @RequestHeader("Idempotency-Key") String idempotencyKey
-    ) {
+    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request, @RequestHeader("Idempotency-Key") String idempotencyKey) {
+
+        System.out.println(idempotencyKey + "===1===");
 
         EventResponse response =
                 eventService.createEvent(request, idempotencyKey);

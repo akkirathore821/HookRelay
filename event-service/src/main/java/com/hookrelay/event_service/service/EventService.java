@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.Optional;
+
 
 @Service
 public class EventService {
@@ -24,6 +26,8 @@ public class EventService {
     @Transactional
     public EventResponse createEvent(EventRequest request, String idempotencyKey) {
 
+        System.out.println(idempotencyKey + "===2===");
+
         if (idempotencyKey == null || idempotencyKey.isBlank()) {
             throw new IllegalArgumentException("Idempotency-Key header is required");
         }
@@ -33,11 +37,13 @@ public class EventService {
         }
 
         // Check whether this request was already processed
-        var existingEvent = eventRepository
+        Optional<Event> existingEvent = eventRepository
                 .findByTenantIdAndIdempotencyKey(request.tenantId(), idempotencyKey);
 
         if (existingEvent.isPresent()) {
             Event event = existingEvent.get();
+
+            System.out.println(idempotencyKey + "===1===" + event.toString());
 
             return new EventResponse(
                     event.getId(),
@@ -51,6 +57,7 @@ public class EventService {
 
         event.setTenantId(request.tenantId());
         event.setEventType(request.eventType());
+        event.setIdempotencyKey(idempotencyKey);
 
         System.out.println(request.toString());
 

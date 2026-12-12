@@ -107,4 +107,17 @@ public class Event {
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
+
+    @Override
+    public String toString() {
+        return "Event{" +
+                "id=" + id +
+                ", tenantId=" + tenantId +
+                ", eventType='" + eventType + '\'' +
+                ", payload=" + payload +
+                ", idempotencyKey='" + idempotencyKey + '\'' +
+                ", status='" + status + '\'' +
+                ", createdAt=" + createdAt +
+                '}';
+    }
 }
