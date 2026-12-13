@@ -1,5 +1,6 @@
 package com.hookrelay.event_service.entity;
 
+import com.hookrelay.event_service.enums.EventStatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -28,8 +29,9 @@ public class Event {
     @Column(name = "idempotency_key", length = 255)
     private String idempotencyKey;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
-    private String status;
+    private EventStatus status;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
@@ -48,7 +50,7 @@ public class Event {
         }
 
         if (status == null) {
-            status = "PENDING";
+            status = EventStatus.PENDING;
         }
     }
 
@@ -92,11 +94,11 @@ public class Event {
         this.idempotencyKey = idempotencyKey;
     }
 
-    public String getStatus() {
+    public EventStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(EventStatus status) {
         this.status = status;
     }
 

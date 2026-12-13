@@ -1,9 +1,6 @@
 package com.hookrelay.event_service.controller;
 
-import com.hookrelay.event_service.dto.EventDetailsResponse;
-import com.hookrelay.event_service.dto.EventRequest;
-import com.hookrelay.event_service.dto.EventResponse;
-import com.hookrelay.event_service.dto.EventSummaryResponse;
+import com.hookrelay.event_service.dto.*;
 import com.hookrelay.event_service.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -56,6 +53,15 @@ public class EventController {
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
         Page<EventSummaryResponse> response = eventService.getEvents(tenantId, status, eventType, pageable);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("/{eventId}/status")
+    public ResponseEntity<EventDetailsResponse> updateEventStatus(@PathVariable UUID eventId, @RequestParam UUID tenantId,
+                                                                  @RequestBody UpdateEventStatusRequest request) {
+
+        EventDetailsResponse response = eventService.updateEventStatus(eventId, tenantId, request.status());
 
         return ResponseEntity.ok(response);
     }

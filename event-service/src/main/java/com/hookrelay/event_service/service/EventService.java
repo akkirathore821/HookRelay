@@ -5,12 +5,14 @@ import com.hookrelay.event_service.dto.EventRequest;
 import com.hookrelay.event_service.dto.EventResponse;
 import com.hookrelay.event_service.dto.EventSummaryResponse;
 import com.hookrelay.event_service.entity.Event;
+import com.hookrelay.event_service.enums.EventStatus;
 import com.hookrelay.event_service.exception.ResourceNotFoundException;
 import com.hookrelay.event_service.repository.EventRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Optional;
@@ -49,7 +51,7 @@ public class EventService {
             return new EventResponse(
                     event.getId(),
                     event.getEventType(),
-                    event.getStatus(),
+                    event.getStatus().name(),
                     event.getCreatedAt()
             );
         }
@@ -67,7 +69,7 @@ public class EventService {
         return new EventResponse(
                 savedEvent.getId(),
                 savedEvent.getEventType(),
-                savedEvent.getStatus(),
+                savedEvent.getStatus().name(),
                 savedEvent.getCreatedAt()
         );
     }
@@ -83,7 +85,7 @@ public class EventService {
                     event.getId(),
                     event.getEventType(),
                     objectMapper.valueToTree(event.getPayload()),
-                    event.getStatus(),
+                    event.getStatus().name(),
                     event.getCreatedAt()
             );
     }
@@ -96,8 +98,45 @@ public class EventService {
                 .map(event -> new EventSummaryResponse(
                 event.getId(),
                 event.getEventType(),
-                event.getStatus(),
+                event.getStatus().name(),
                 event.getCreatedAt()
         ));
+    }
+
+    @Transactional
+    public EventDetailsResponse updateEventStatus(UUID eventId, UUID tenantId, EventStatus nextStatus) {
+
+        Event event = eventRepository.findByIdAndTenantId(eventId, tenantId)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found"));
+
+        validateStatusTransition(event.getStatus(), nextStatus);
+
+        event.setStatus(nextStatus);
+
+        return new EventDetailsResponse(
+                event.getId(),
+                event.getEventType(),
+                event.getPayload(),
+                event.getStatus().name(),
+                event.getCreatedAt()
+        );
+    }
+
+    private JsonNode readPayload(String payload) {
+        return objectMapper.readTree(payload);
+    }
+    private void validateStatusTransition(EventStatus current, EventStatus next) {
+
+        boolean allowed = switch (current) {
+            case PENDING, FAILED -> next == EventStatus.PROCESSING;
+            case PROCESSING -> next == EventStatus.COMPLETED || next == EventStatus.FAILED;
+            case COMPLETED -> false;
+        };
+
+        if (!allowed) {
+            throw new IllegalArgumentException(
+                    "Invalid status transition: " + current + " -> " + next
+            );
+        }
     }
 }
