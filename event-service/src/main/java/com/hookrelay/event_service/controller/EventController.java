@@ -1,6 +1,7 @@
 package com.hookrelay.event_service.controller;
 
 import com.hookrelay.event_service.dto.*;
+import com.hookrelay.event_service.enums.EventStatus;
 import com.hookrelay.event_service.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -48,7 +49,7 @@ public class EventController {
     @GetMapping
     public ResponseEntity<Page<EventSummaryResponse>> getEvents(
             @RequestParam UUID tenantId,
-            @RequestParam(required = false) String status,
+            @RequestParam(required = false) EventStatus status,
             @RequestParam(required = false) String eventType,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 

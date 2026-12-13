@@ -92,7 +92,7 @@ public class EventService {
 
 
     @Transactional(readOnly = true)
-    public Page<EventSummaryResponse> getEvents(UUID tenantId, String status, String eventType, Pageable pageable) {
+    public Page<EventSummaryResponse> getEvents(UUID tenantId, EventStatus status, String eventType, Pageable pageable) {
 
         return eventRepository.searchEvents(tenantId, status, eventType, pageable)
                 .map(event -> new EventSummaryResponse(
