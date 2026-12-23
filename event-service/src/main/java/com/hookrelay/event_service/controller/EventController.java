@@ -53,8 +53,6 @@ public class EventController {
             @RequestParam(required = false) String eventType,
             @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
-        System.out.println("===============================================");
-
         Page<EventSummaryResponse> response = eventService.getEvents(tenantId, status, eventType, pageable);
 
         return ResponseEntity.ok(response);

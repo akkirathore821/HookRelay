@@ -16,7 +16,7 @@ public interface EventRepository
 
     List<Event> findByTenantId(UUID tenantId);
 
-    List<Event> findByTenantIdAndStatus(UUID tenantId, String status);
+//    List<Event> findByTenantIdAndStatus(UUID tenantId, String status);
 
     Optional<Event> findByTenantIdAndIdempotencyKey(UUID tenantId, String idempotencyKey);
 

@@ -1,4 +1,3 @@
-
 CREATE TABLE events (
                         id UUID PRIMARY KEY,
                         tenant_id UUID NOT NULL,

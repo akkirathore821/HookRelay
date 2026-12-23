@@ -1,13 +1,17 @@
 package com.hookrelay.event_service.repository;
 
 import com.hookrelay.event_service.entity.Event;
+import com.hookrelay.event_service.enums.EventStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.test.context.TestPropertySource;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,12 +40,16 @@ class EventRepositoryTest {
 
         event.setTenantId(UUID.randomUUID());
         event.setEventType("order.created");
-        event.setPayload(objectMapper.readTree("""
-    {
-        "userId": 101,
-        "action": "CREATED"
-    }
-    """));
+        Map<String,Object> payload = new HashMap<>();
+        payload.put("userid",101);
+        payload.put("action", "CREATED");
+        event.setPayload(objectMapper.valueToTree(payload));
+//    """
+//    {
+//        "userId": 101,
+//        "action": "CREATED"
+//    }
+//    """));
 
         Event savedEvent = eventRepository.save(event);
 
@@ -57,7 +65,7 @@ class EventRepositoryTest {
         );
 
         assertEquals(
-                "PENDING",
+                EventStatus.PENDING,
                 retrievedEvent.getStatus()
         );
     }
